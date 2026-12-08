@@ -1,0 +1,22 @@
+CampusSaathi – 5-minute demo script
+
+0:00–0:30 | Introduction
+Hello everyone. Our project is CampusSaathi, a simple study planner designed to help students organize their academic work in one place.
+
+0:30–1:15 | Problem
+Students often keep assignments, revision reminders and personal study notes in different places. It can be difficult to quickly understand what is pending and how much work is complete.
+
+1:15–2:00 | Solution
+CampusSaathi combines a task list, quick notes and a progress indicator in one lightweight web app. It is designed to be easy to use and does not require an account for this prototype.
+
+2:00–3:30 | Live demo
+I will add a study task, mark it complete and show how the completion percentage and progress bar update. Next, I will save a quick note and then demonstrate that it remains available after refreshing the page because the prototype uses browser localStorage.
+
+3:30–4:15 | Technology
+We used HTML for structure, CSS for the responsive interface, JavaScript for application logic and localStorage for saving data in the browser.
+
+4:15–4:45 | Impact and next steps
+The prototype aims to make everyday study organization simpler. Next, we would like to explore reminders, timetable planning, cloud sync and multilingual support.
+
+4:45–5:00 | Closing
+Thank you. This is CampusSaathi: plan better and learn smarter.
