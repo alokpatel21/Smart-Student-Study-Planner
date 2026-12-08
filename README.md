@@ -28,4 +28,8 @@ CampusSaathi is a simple browser-based study planner that brings study tasks, co
 This is a prototype. It currently stores data only in the same browser on the same device. Future versions could add user accounts, cloud sync, reminders, timetable/calendar integration, accessibility improvements and multilingual support.
 
 ## Team
-Add your actual team members and roles before submission. Do not claim features that are not implemented.
+
+- **Team Name:** CampusSaathi
+- **Team Size:** 1 (Solo)
+- **Team Leader:** Alok Patel
+- **Role:** Project Development, Design and Presentation
