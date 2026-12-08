@@ -1,0 +1,31 @@
+Possible judge questions and honest answers
+
+Q1. What problem are you solving?
+A. Students may track assignments, revision and notes in separate places. This prototype brings tasks, notes and completion progress together.
+
+Q2. Who are the target users?
+A. School, college and diploma students who want a simple personal study organizer.
+
+Q3. What is the technology stack?
+A. HTML, CSS, JavaScript and browser localStorage.
+
+Q4. Is this an AI application?
+A. No. The current prototype is not AI-powered. We chose a working, achievable first version. AI-based study recommendations could be explored in a future version.
+
+Q5. Where is the data stored?
+A. In the browser's localStorage on the current device and browser. It is not synced to a server.
+
+Q6. What happens if a student changes device?
+A. The current prototype does not transfer data between devices. Cloud sync and accounts are future improvements.
+
+Q7. How is progress calculated?
+A. Completed tasks divided by total tasks, multiplied by 100. If there are no tasks, progress is 0%.
+
+Q8. What is the future scope?
+A. Timetable/calendar, reminders, user accounts, cloud backup, multilingual interface and accessibility enhancements.
+
+Q9. What is innovative about it?
+A. It is a focused, lightweight student workflow prototype. We are presenting it as a practical starting point, not claiming that task planners are new.
+
+Q10. What is the business model?
+A. The prototype is free. A future version could remain free for core features and explore optional institution-level tools, subject to user research.
