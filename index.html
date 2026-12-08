@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusSaathi | Student Study Planner</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#68748a;--brand:#315efb;--line:#e6ebf3;--green:#16a36a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:#172b65;color:white;padding:22px max(20px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;font-size:24px}header span{color:#cbd7ff;font-size:13px}
+main{max-width:1050px;margin:26px auto;padding:0 18px}.welcome{margin-bottom:20px}.welcome h2{margin:0 0 6px}.welcome p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 16px #1b2b4d08}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px}
+.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel h3{margin:0 0 14px}.row{display:flex;gap:8px;margin-bottom:10px}
+input,textarea,button{font:inherit;border-radius:9px;padding:11px;border:1px solid var(--line)}
+input,textarea{width:100%;background:#fff;color:var(--ink)}button{background:var(--brand);color:#fff;border:0;cursor:pointer;font-weight:bold}button:hover{filter:brightness(.94)}
+.task{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task label{flex:1}.task.done label{text-decoration:line-through;color:#8993a5}
+.task small{color:var(--muted)}.delete{background:#eef1f7;color:#536078;padding:7px 10px}
+.note{padding:12px;background:#f7f9ff;border:1px solid var(--line);border-radius:10px;margin:9px 0;white-space:pre-wrap}
+.progress{height:10px;background:#e9eef8;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--green);width:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}header{padding:18px} }
+</style></head>
+<body>
+<header><div><h1>🎓 CampusSaathi</h1><span>Plan better. Learn smarter.</span></div><span>Student Study Planner</span></header>
+<main>
+<section class="welcome"><h2 id="greeting">Welcome back!</h2><p>Keep your study tasks, notes and progress in one simple place.</p></section>
+<section class="stats">
+ <div class="stat"><small>Total tasks</small><strong id="total">0</strong></div>
+ <div class="stat"><small>Completed</small><strong id="completed">0</strong></div>
+ <div class="stat"><small>Completion</small><strong id="percent">0%</strong></div>
+</section>
+<div class="panel" style="margin-bottom:16px"><h3>Study progress</h3><div class="progress"><div id="bar"></div></div></div>
+<div class="columns">
+<section class="panel"><h3>📚 My study tasks</h3>
+ <form id="taskForm" class="row"><input id="taskInput" placeholder="e.g. Revise DBMS Unit 1" required><button>Add</button></form>
+ <div id="tasks"><p style="color:#68748a">No tasks yet. Add your first study task.</p></div>
+</section>
+<section class="panel"><h3>📝 Quick notes</h3>
+ <textarea id="noteInput" rows="4" placeholder="Write a reminder, topic or quick note..."></textarea>
+ <button id="saveNote" style="margin-top:9px">Save note</button>
+ <div id="notes"></div>
+</section></div>
+</main><footer>CampusSaathi • A student-focused EdTech prototype • Data stays in this browser</footer>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem('cs_tasks')||'[]');
+let notes=JSON.parse(localStorage.getItem('cs_notes')||'[]');
+$('greeting').textContent='Hello, Student! 👋';
+function persist(){localStorage.setItem('cs_tasks',JSON.stringify(tasks));localStorage.setItem('cs_notes',JSON.stringify(notes));render()}
+function render(){
+ $('total').textContent=tasks.length;let done=tasks.filter(t=>t.done).length;
+ $('completed').textContent=done;$('percent').textContent=(tasks.length?Math.round(done/tasks.length*100):0)+'%';
+ $('bar').style.width=(tasks.length?done/tasks.length*100:0)+'%';
+ $('tasks').innerHTML='';
+ if(!tasks.length)$('tasks').innerHTML='<p style="color:#68748a">No tasks yet. Add your first study task.</p>';
+ tasks.forEach((t,i)=>{let div=document.createElement('div');div.className='task'+(t.done?' done':'');
+ let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.style.width='auto';cb.onchange=()=>{tasks[i].done=cb.checked;persist()};
+ let label=document.createElement('label');label.textContent=t.text;
+ let del=document.createElement('button');del.textContent='Remove';del.className='delete';del.onclick=()=>{tasks.splice(i,1);persist()};
+ div.append(cb,label,del);$('tasks').append(div)});
+ $('notes').innerHTML='';notes.forEach((n,i)=>{let d=document.createElement('div');d.className='note';let p=document.createElement('div');p.textContent=n;
+ let b=document.createElement('button');b.textContent='Delete';b.className='delete';b.style.marginTop='8px';b.onclick=()=>{notes.splice(i,1);persist()};d.append(p,b);$('notes').append(d)});
+}
+$('taskForm').onsubmit=e=>{e.preventDefault();let v=$('taskInput').value.trim();if(v){tasks.push({text:v,done:false});$('taskInput').value='';persist()}};
+$('saveNote').onclick=()=>{let v=$('noteInput').value.trim();if(v){notes.unshift(v);$('noteInput').value='';persist()}};
+render();
+</script></body></html>
